@@ -1,203 +1,59 @@
-# LeetCode Progress Tracker
+# LeetCode Revision Planner
 
-![C++](https://img.shields.io/badge/C++-17-blue)
-![STL](https://img.shields.io/badge/STL-Used-success)
-![Trie](https://img.shields.io/badge/Data%20Structure-Trie-orange)
-![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux-lightgrey)
+![tests](https://github.com/adisapk893585-cyber/LeetCode-Progress-Tracker/actions/workflows/test.yml/badge.svg)
 
-## Overview
+A command-line tool in C++17 that decides which LeetCode problem to revise, and when.
 
-A feature-rich C++ console application for tracking, organizing, and analyzing LeetCode problem-solving progress. It helps users manage coding practice efficiently with statistics, analytics, streak tracking, goals, favorites, and persistent file storage.
+Solving a problem once is not enough to remember it. This tool schedules revisions with spaced repetition (the SM-2 algorithm). Problems you recall easily come back after longer and longer gaps, and ones you forget come back the next day.
 
-## Features
-
-### Problem Management
-- Add Problem
-- Edit Problem
-- Delete Problem
-- Mark as Solved
-- Mark Favorite
-
-### Search
-- Search by Name
-- Prefix Search (Trie)
-- Search by Topic
-- Advanced Search
-
-### Analytics
-- Analytics Dashboard
-- Difficulty Heatmap
-- Topic Statistics
-- Recommendation System
-- Weak Topic Detection
-
-### Progress Tracking
-- Goal Tracker
-- Current Streak
-- Recent Activity
-- Achievement System
-
-### Data Management
-- Export CSV
-- Persistent Storage
-- Auto Save
-- Auto Load
-
-## Technologies Used
-
-- C++17
-- Standard Template Library (STL)
-- Vector
-- Map
-- Unordered Map
-- Trie
-- File Handling
-- Lambda Expressions
-- StringStream
-
-
-## File Structure
-
-```text
-.
-├── data
-│   ├── problems.txt
-│   ├── goal.txt
-│   └── problems.csv
-│
-├── include
-│   ├── Problem.h
-│   ├── Tracker.h
-│   ├── Trie.h
-│   ├── Utils.h
-│   └── FileManager.h
-│
-├── src
-│   ├── main.cpp
-│   ├── Tracker.cpp
-│   ├── Trie.cpp
-│   ├── Utils.cpp
-│   └── FileManager.cpp
-│
-├── assets
-│   ├── Achievements.png
-│   ├── CurrentStreak.png
-│   ├── DifficultyHeatMap.png
-│   ├── GoalTracker.png
-│   ├── RecentActivity.png
-│   ├── RecommendedProblems.png
-│   ├── analytical-dashboard.png
-│   ├── main-menu.png
-│   └── prefixSearch.png
-│
-├── README.md
-└── .gitignore
-```
-
-
----
-
-## How to Run
-
-### Compile
+## Build and run
 
 ```bash
-g++ src/*.cpp -I include -o LeetCodeTracker
+g++ -std=c++17 -O2 src/*.cpp -o lc
+./lc plan
 ```
 
-### Run
+With `make` on Linux, macOS or WSL: `make test`.
 
-```bash
-./LeetCodeTracker
-```
-
-## Data Storage
-
-All application data is stored inside the `data/` folder.
-
-- `problems.txt` → Stores all problems
-- `goal.txt` → Stores user's goal
-- `problems.csv` → Exported CSV file
-
-## Data Format
+## Example
 
 ```
-ProblemName|Difficulty|Topic|SolvedStatus|SolvedDate|Favorite
+$ ./lc plan 3
+32d overdue  Medium  Stack              Car Fleet
+31d overdue  Medium  Stack            * Asteroid Collision
+30d overdue  Medium  Stack              Daily Temperatures
+
+$ ./lc review "car fleet" 5
+Car Fleet: next revision on 04-07-2026
 ```
 
-### Example:
+| Command | Does |
+|---|---|
+| `plan [count]` | Due revisions first, then new problems from your weakest topics |
+| `review NAME GRADE [date]` | Records an attempt, from 0 (no idea) to 5 (instant) |
+| `due`, `list [topic]`, `show NAME` | Look things up |
+| `add`, `remove`, `favorite`, `goal` | Manage problems |
+| `stats` | Progress, streaks, topics and a 12-week activity map |
+| `export FILE.csv` | Spreadsheet export |
 
-```
-Two Sum|Easy|Array|1|22-06-2026|1
-Coin Change|Medium|DP|0|Not Solved|0
-```
+Names can be shortened if only one problem matches.
 
-## Key Highlights
+## Design
 
-- Modular C++ Project Structure
-- Trie-based Prefix Search
-- Goal Tracking System
-- Coding Streak Calculation
-- Analytics Dashboard
-- Topic Weakness Detection
-- Difficulty Heatmap
-- Achievement Unlock System
-- CSV Export Support
-- Fast Topic Search using Hash Map
-- Automatic Data Persistence
+- **One source of truth.** Only reviews are stored. Schedules, streaks and statistics are calculated from them, so they cannot disagree.
+- **Safe saving.** Data goes to a new file, which then replaces the old one.
+- **Fair priority.** Revisions are ordered by lateness relative to their interval: 3 days late matters more on a 1-day gap than on a 60-day one.
+- **Old data still works.** Files from the original tracker are converted on the first change.
 
-## Future Improvements
+## Tests
 
-- Login System
-- Password Protection
-- Graphical User Interface (GUI)
-- Online LeetCode API Integration
-- Difficulty-based Daily Challenge
-- Progress Charts and Graphs
-- Database Support (SQLite/MySQL)
-- Dark Mode GUI
-- Cloud Backup
-- Multiple User Profiles
+`make test` covers the schedule, streaks, planning, file round trips, damaged files and every date from 1970 to 2134, under AddressSanitizer and UBSan.
 
+## Limits
 
----
+- Problems are entered by hand; it does not connect to LeetCode
+- Old data has no grades, so past solutions count as grade 4
 
 ## Author
 
-**Aditya Kumar**
-
-- IIT Kharagpur
-
-## Screenshots
-
-### Main Menu
-
-![Main Menu](assets/main-menu.png)
-
-### Analytics Dashboard
-
-![Analytics Dashboard](assets/analytical-dashboard.png)
-
-### Recommended Problems
-
-![Recommended Problems](assets/RecommendedProblems.png)
-
-### Difficulty HeatMap
-
-![Difficulty HeatMap](assets/DifficultyHeatMap.png)
-
-### Goal Tracker
-
-![Goal Tracker](assets/GoalTracker.png)
-
-### Prefix Search
-
-![Prefix Search](assets/prefixSearch.png)
-
-### Achievements
-
-![Achievements](assets/Achievements.png)
-
-### Recent Activity
-
-![Recent Activity](assets/RecentActivity.png)
+**Aditya Kumar**, IIT Kharagpur
