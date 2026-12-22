@@ -1,14 +1,8 @@
-# Executable files
 *.exe
-
-# Object files
 *.o
-
-# Debug files
-*.obj
-
-# VS Code settings
+*.csv
+*.tmp
 .vscode/
-
-# Build folders
-build/
+lc
+run_tests
+STUDY_GUIDE.md
